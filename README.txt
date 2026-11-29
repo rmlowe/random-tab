@@ -14,5 +14,9 @@ Right-click the toolbar icon and choose Switch to a random tab to
 switch to another open tab. Every eligible tab in your regular Chrome
 windows has the same chance of being picked.
 
+To assign a shuffle shortcut, open chrome://extensions/shortcuts
+and set a key combination under Tab Shuffle → Activate the extension.
+The shortcut starts unassigned.
+
 To update from GitHub, pull the latest changes and click Reload on the
 Tab Shuffle card at chrome://extensions.
