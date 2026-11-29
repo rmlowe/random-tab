@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Random Tab",
-  "version": "1.1.0",
-  "description": "Switch to a random tab or shuffle tabs in the current window.",
+  "version": "1.2.0",
+  "description": "Shuffle tabs in the current window or switch to a random tab.",
   "action": {
-    "default_title": "Switch to a random tab"
+    "default_title": "Shuffle tabs in this window"
   },
   "background": {
     "service_worker": "background.js"

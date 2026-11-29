@@ -1,4 +1,4 @@
-chrome.action.onClicked.addListener(async (currentTab) => {
+async function switchToRandomTab(currentTab) {
   try {
     const tabs = await chrome.tabs.query({ windowType: "normal" });
     const candidates = tabs.filter(
@@ -20,23 +20,29 @@ chrome.action.onClicked.addListener(async (currentTab) => {
   } catch (error) {
     console.warn("Random Tab could not switch tabs.", error);
   }
-});
+}
 
-const shuffleMenuId = "shuffle-window";
+const switchMenuId = "switch-random-tab";
 const shufflingWindows = new Set();
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(async () => {
+  await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
-    id: shuffleMenuId,
-    title: "Shuffle tabs in this window",
+    id: switchMenuId,
+    title: "Switch to a random tab",
     contexts: ["action"]
   });
 });
 
-chrome.contextMenus.onClicked.addListener(async ({ menuItemId }, tab) => {
+chrome.contextMenus.onClicked.addListener(({ menuItemId }, tab) => {
+  if (menuItemId === switchMenuId && tab) {
+    return switchToRandomTab(tab);
+  }
+});
+
+chrome.action.onClicked.addListener(async (tab) => {
   const windowId = tab?.windowId;
-  if (menuItemId !== shuffleMenuId || windowId == null ||
-      shufflingWindows.has(windowId)) {
+  if (windowId == null || shufflingWindows.has(windowId)) {
     return;
   }
 
