@@ -18,7 +18,7 @@ async function switchToRandomTab(currentTab) {
       await chrome.windows.update(selectedTab.windowId, { focused: true });
     }
   } catch (error) {
-    console.warn("Random Tab could not switch tabs.", error);
+    console.warn("Tab Shuffle could not switch tabs.", error);
   }
 }
 
@@ -64,7 +64,7 @@ chrome.action.onClicked.addListener(async (tab) => {
       start = end;
     }
   } catch (error) {
-    console.warn("Random Tab could not finish shuffling tabs.", error);
+    console.warn("Tab Shuffle could not finish shuffling tabs.", error);
   } finally {
     shufflingWindows.delete(windowId);
   }

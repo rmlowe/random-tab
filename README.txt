@@ -1,11 +1,11 @@
-Random Tab
+Tab Shuffle
 
 1. Open chrome://extensions in Google Chrome.
 2. Turn on Developer mode and click Load unpacked.
 3. Select this folder, the one containing manifest.json.
-4. Open Chrome's Extensions menu and pin Random Tab for one-click access.
+4. Open Chrome's Extensions menu and pin Tab Shuffle for one-click access.
 
-Click the Random Tab toolbar icon to shuffle the current window.
+Click the Tab Shuffle toolbar icon to shuffle the current window.
 Pinned tabs shuffle among themselves. Tabs in a group shuffle within
 that group, and ungrouped tabs shuffle within each stretch of
 ungrouped tabs.
@@ -15,4 +15,4 @@ switch to another open tab. Every eligible tab in your regular Chrome
 windows has the same chance of being picked.
 
 To update from GitHub, pull the latest changes and click Reload on the
-Random Tab card at chrome://extensions.
+Tab Shuffle card at chrome://extensions.
