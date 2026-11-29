@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Random Tab",
+  "version": "1.0.0",
+  "description": "Switch to a random open tab with one click.",
+  "action": {
+    "default_title": "Switch to a random tab"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
