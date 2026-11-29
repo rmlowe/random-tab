@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Shuffle",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Shuffle tabs in the current window or switch to a random tab.",
   "action": {
     "default_title": "Shuffle tabs in this window",

@@ -105,3 +105,48 @@ async function shuffleSection(tabs, windowId) {
     tabs.splice(position, 0, tab);
   }
 }
+
+const pendingBadgeRefreshes = new Map();
+
+async function refreshTabCount(windowId) {
+  const refresh = Symbol();
+  pendingBadgeRefreshes.set(windowId, refresh);
+
+  try {
+    const tabs = await chrome.tabs.query({ windowId, windowType: "normal" });
+    const activeTab = tabs.find((tab) => tab.active);
+    if (activeTab?.id == null || pendingBadgeRefreshes.get(windowId) !== refresh) {
+      return;
+    }
+
+    // The toolbar displays the badge set for the window's active tab.
+    await chrome.action.setBadgeText({
+      tabId: activeTab.id,
+      text: tabs.length > 9999 ? "10k+" : String(tabs.length)
+    });
+  } catch (error) {
+    console.debug("Tab Shuffle could not refresh the tab count.", error);
+  } finally {
+    if (pendingBadgeRefreshes.get(windowId) === refresh) {
+      pendingBadgeRefreshes.delete(windowId);
+    }
+  }
+}
+
+async function refreshAllTabCounts() {
+  const activeTabs = await chrome.tabs.query({ active: true, windowType: "normal" });
+  await Promise.all(activeTabs.map(({ windowId }) => refreshTabCount(windowId)));
+}
+
+chrome.runtime.onInstalled.addListener(refreshAllTabCounts);
+chrome.runtime.onStartup.addListener(refreshAllTabCounts);
+chrome.tabs.onCreated.addListener(({ windowId }) => refreshTabCount(windowId));
+chrome.tabs.onActivated.addListener(({ windowId }) => refreshTabCount(windowId));
+chrome.tabs.onRemoved.addListener((_, { windowId, isWindowClosing }) => {
+  if (!isWindowClosing) {
+    return refreshTabCount(windowId);
+  }
+});
+chrome.tabs.onAttached.addListener((_, { newWindowId }) => refreshTabCount(newWindowId));
+chrome.tabs.onDetached.addListener((_, { oldWindowId }) => refreshTabCount(oldWindowId));
+chrome.tabs.onReplaced.addListener(refreshAllTabCounts);

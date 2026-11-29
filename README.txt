@@ -10,6 +10,9 @@ Pinned tabs shuffle among themselves. Tabs in a group shuffle within
 that group, and ungrouped tabs shuffle within each stretch of
 ungrouped tabs.
 
+The toolbar badge shows the number of open tabs in the current window,
+including pinned tabs and tabs in collapsed groups.
+
 Right-click the toolbar icon and choose Switch to a random tab to
 switch to another open tab. Every eligible tab in your regular Chrome
 windows has the same chance of being picked.
