@@ -1,12 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Random Tab",
-  "version": "1.0.0",
-  "description": "Switch to a random open tab with one click.",
+  "version": "1.1.0",
+  "description": "Switch to a random tab or shuffle tabs in the current window.",
   "action": {
     "default_title": "Switch to a random tab"
   },
   "background": {
     "service_worker": "background.js"
-  }
+  },
+  "permissions": [
+    "contextMenus"
+  ]
 }
